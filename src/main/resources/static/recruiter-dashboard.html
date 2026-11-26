@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruiter Portal &amp; ATS | JobPortal Pro</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="/index.html" class="nav-brand">
+                <span class="logo-icon">🏢</span>
+                <span>Recruiter<span style="color:var(--primary);">Hub</span></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="/index.html">Public Job Board</a></li>
+                <li><a href="/recruiter-dashboard.html" class="active">Hiring Dashboard</a></li>
+            </ul>
+            <div id="nav-auth" class="nav-auth"></div>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 2.5rem; padding-bottom: 4rem;">
+        
+        <!-- Recruiter Header Banner -->
+        <div class="section-header">
+            <div>
+                <h1 style="font-size: 2rem;">Recruiter Talent Suite 👋</h1>
+                <p class="section-subtitle" id="recruiter-company-banner">Manage jobs, evaluate candidate resumes, and track recruitment pipelines</p>
+            </div>
+            <button class="btn btn-primary" onclick="openCreateJobModal()">
+                ➕ Post New Job
+            </button>
+        </div>
+
+        <!-- Metrics Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon primary">💼</div>
+                <div class="stat-content">
+                    <h3 id="stat-total-jobs">0</h3>
+                    <p>Total Jobs Posted</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon success">🟢</div>
+                <div class="stat-content">
+                    <h3 id="stat-active-jobs">0</h3>
+                    <p>Active Job Openings</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon purple">📥</div>
+                <div class="stat-content">
+                    <h3 id="stat-total-applicants">0</h3>
+                    <p>Total Candidates Applied</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon warning">⭐</div>
+                <div class="stat-content">
+                    <h3 id="stat-shortlisted-candidates">0</h3>
+                    <p>Shortlisted / Interviewing</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Tabs Navigation -->
+        <div class="tabs-nav">
+            <button class="tab-btn active" onclick="switchRecruiterTab('jobs', this)">
+                💼 Manage Jobs <span class="tab-badge" id="badge-jobs-count">0</span>
+            </button>
+            <button class="tab-btn" onclick="switchRecruiterTab('ats', this)">
+                👥 Applicant Tracking (ATS) <span class="tab-badge" id="badge-applicants-count">0</span>
+            </button>
+            <button class="tab-btn" onclick="switchRecruiterTab('company', this)">
+                🏢 Company Profile
+            </button>
+        </div>
+
+        <!-- TAB 1: MANAGE JOBS -->
+        <div id="tab-jobs" class="tab-pane active">
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Job Title &amp; Category</th>
+                            <th>Location &amp; Workplace</th>
+                            <th>Salary Range</th>
+                            <th>Status</th>
+                            <th>Applicants</th>
+                            <th>Posted Date</th>
+                            <th style="text-align: right;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recruiter-jobs-body">
+                        <tr>
+                            <td colspan="7" style="text-align: center; padding: 2rem;">Loading jobs...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB 2: APPLICANT TRACKING SYSTEM (ATS) -->
+        <div id="tab-ats" class="tab-pane">
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <span style="font-weight: 700; font-size: 0.85rem;">Filter by Job:</span>
+                    <select id="ats-filter-job" class="filter-select" onchange="loadRecruiterApplicants()">
+                        <option value="">All Jobs</option>
+                    </select>
+
+                    <span style="font-weight: 700; font-size: 0.85rem; margin-left: 0.5rem;">Status:</span>
+                    <select id="ats-filter-status" class="filter-select" onchange="loadRecruiterApplicants()">
+                        <option value="">All Statuses</option>
+                        <option value="APPLIED">Applied</option>
+                        <option value="UNDER_REVIEW">Under Review</option>
+                        <option value="SHORTLISTED">Shortlisted</option>
+                        <option value="INTERVIEWING">Interviewing</option>
+                        <option value="OFFERED">Offered</option>
+                        <option value="REJECTED">Rejected</option>
+                    </select>
+                </div>
+                <div id="ats-count-label" style="font-size: 0.875rem; color: var(--text-muted);">
+                    Showing candidates
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Candidate Details</th>
+                            <th>Applied Job</th>
+                            <th>Application Date</th>
+                            <th>Resume</th>
+                            <th>Cover Note</th>
+                            <th>Hiring Stage</th>
+                            <th style="text-align: right;">Update Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ats-applicants-body">
+                        <tr>
+                            <td colspan="7" style="text-align: center; padding: 2rem;">Loading candidates...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB 3: COMPANY PROFILE -->
+        <div id="tab-company" class="tab-pane">
+            <div style="background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem; max-width: 750px;">
+                <h3 style="margin-bottom: 1.5rem; font-size: 1.3rem;">Recruiter &amp; Company Profile</h3>
+                <form id="recruiter-profile-form" onsubmit="saveRecruiterProfile(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Full Name *</label>
+                            <input type="text" id="rec-profile-name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone Number</label>
+                            <input type="text" id="rec-profile-phone" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Work Email (Read-only)</label>
+                        <input type="email" id="rec-profile-email" class="form-control" readonly style="background: #f1f5f9;">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Company Name *</label>
+                            <input type="text" id="rec-profile-company" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Company Website URL</label>
+                            <input type="url" id="rec-profile-website" class="form-control" placeholder="https://company.com">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Recruiter Title / Role Headline</label>
+                        <input type="text" id="rec-profile-headline" class="form-control" placeholder="e.g. Lead Tech Talent Partner">
+                    </div>
+
+                    <button type="submit" id="btn-save-rec-profile" class="btn btn-primary" style="margin-top: 1rem;">
+                        Save Company Profile
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Post / Edit Job Modal -->
+    <div id="job-modal" class="modal-overlay">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h3 class="modal-title" id="job-modal-title">Post New Job Opening</h3>
+                <button class="modal-close-btn" onclick="closeModal('job-modal')">&times;</button>
+            </div>
+            <form id="job-form" onsubmit="handleJobFormSubmit(event)">
+                <input type="hidden" id="job-id">
+                <div class="modal-body">
+                    <div class="form-row">
+                        <div class="form-group" style="grid-column: span 2;">
+                            <label class="form-label">Job Title *</label>
+                            <input type="text" id="job-title" class="form-control" placeholder="e.g. Senior Java Backend Engineer" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Company Name *</label>
+                            <input type="text" id="job-company" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Location (City, Country or Remote) *</label>
+                            <input type="text" id="job-location" class="form-control" placeholder="San Francisco, CA" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Category *</label>
+                            <input type="text" id="job-category" class="form-control" placeholder="e.g. Software Engineering" required list="category-suggestions">
+                            <datalist id="category-suggestions">
+                                <option value="Software Engineering">
+                                <option value="DevOps">
+                                <option value="Data & AI">
+                                <option value="Product & Design">
+                                <option value="Quality Assurance">
+                                <option value="Cybersecurity">
+                            </datalist>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Experience Level *</label>
+                            <select id="job-experience-level" class="form-control" required>
+                                <option value="Entry Level">Entry Level</option>
+                                <option value="Mid Level" selected>Mid Level</option>
+                                <option value="Senior">Senior</option>
+                                <option value="Lead / Executive">Lead / Executive</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Workplace Type *</label>
+                            <select id="job-workplace-type" class="form-control" required>
+                                <option value="HYBRID" selected>Hybrid</option>
+                                <option value="REMOTE">Remote</option>
+                                <option value="ON_SITE">On-site</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Employment Type *</label>
+                            <select id="job-type" class="form-control" required>
+                                <option value="FULL_TIME" selected>Full-time</option>
+                                <option value="PART_TIME">Part-time</option>
+                                <option value="CONTRACT">Contract</option>
+                                <option value="INTERNSHIP">Internship</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Minimum Salary ($ USD)</label>
+                            <input type="number" id="job-min-salary" class="form-control" placeholder="e.g. 100000" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Maximum Salary ($ USD)</label>
+                            <input type="number" id="job-max-salary" class="form-control" placeholder="e.g. 140000" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Application Deadline</label>
+                            <input type="date" id="job-deadline" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Job Description *</label>
+                        <textarea id="job-description" class="form-control" rows="4" placeholder="Detail the day-to-day responsibilities, mission and project scope..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Requirements &amp; Qualifications *</label>
+                        <textarea id="job-requirements" class="form-control" rows="4" placeholder="List technical skills, certifications, and required years of experience..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Benefits &amp; Perks</label>
+                        <textarea id="job-benefits" class="form-control" rows="2" placeholder="Healthcare, 401(k) matching, flexible PTO, wellness stipend..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('job-modal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="btn-save-job">Save Job Posting</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Candidate Cover Letter / Note Modal -->
+    <div id="candidate-note-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="note-modal-candidate-name">Cover Letter</h3>
+                <button class="modal-close-btn" onclick="closeModal('candidate-note-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="note-modal-text" style="white-space: pre-line; color: var(--text-main); font-size: 0.95rem;"></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('candidate-note-modal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Update Status & Feedback Modal -->
+    <div id="status-update-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Update Candidate Status</h3>
+                <button class="modal-close-btn" onclick="closeModal('status-update-modal')">&times;</button>
+            </div>
+            <form id="status-update-form" onsubmit="handleStatusSubmit(event)">
+                <input type="hidden" id="status-app-id">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label">Candidate Name</label>
+                        <input type="text" id="status-candidate-name" class="form-control" readonly style="background: #f8fafc;">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">New Hiring Stage *</label>
+                        <select id="status-select-stage" class="form-control" required>
+                            <option value="APPLIED">Applied</option>
+                            <option value="UNDER_REVIEW">Under Review</option>
+                            <option value="SHORTLISTED">Shortlisted</option>
+                            <option value="INTERVIEWING">Interviewing</option>
+                            <option value="OFFERED">Offer Extended</option>
+                            <option value="REJECTED">Rejected</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Recruiter Feedback / Evaluation Notes</label>
+                        <textarea id="status-notes" class="form-control" rows="3" placeholder="Notes on technical assessment, interview scheduling, offer details..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('status-update-modal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="btn-submit-status">Save Status</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/recruiter.js"></script>
+</body>
+</html>

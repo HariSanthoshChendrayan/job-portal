@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobPortal Pro | Find Your Next Career Opportunity</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="/index.html" class="nav-brand">
+                <span class="logo-icon">💼</span>
+                <span>JobPortal<span style="color:var(--primary);">Pro</span></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="/index.html" class="active">Explore Jobs</a></li>
+                <li><a href="/login.html?role=RECRUITER">Post a Job</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+            </ul>
+            <div id="nav-auth" class="nav-auth">
+                <a href="/login.html" class="btn btn-sm btn-secondary">Sign In</a>
+                <a href="/login.html?tab=register" class="btn btn-sm btn-primary">Create Account</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section with Interactive Search -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-badge">🚀 Over 500+ Verified Companies Hiring Today</div>
+            <h1 class="hero-title">Find Your Next <span class="highlight">Dream Career</span></h1>
+            <p class="hero-subtitle">Connect with top recruiters, explore high-paying tech jobs, and track your applications in real-time.</p>
+
+            <!-- Search Card -->
+            <div class="search-box-card">
+                <div class="search-field">
+                    <label>Job Title or Keyword</label>
+                    <div class="search-input-wrapper">
+                        <span>🔍</span>
+                        <input type="text" id="search-keyword" placeholder="e.g. Java, Spring Boot, DevOps..." autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="search-divider"></div>
+
+                <div class="search-field">
+                    <label>Category</label>
+                    <div class="search-input-wrapper">
+                        <span>📁</span>
+                        <select id="search-category">
+                            <option value="">All Categories</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="search-divider"></div>
+
+                <div class="search-field">
+                    <label>Location</label>
+                    <div class="search-input-wrapper">
+                        <span>📍</span>
+                        <input type="text" id="search-location" placeholder="City or 'Remote'">
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="performJobSearch()">Find Jobs</button>
+            </div>
+
+            <!-- Quick Category Pills -->
+            <div class="category-pills" id="category-pills">
+                <span class="pill-item active" onclick="filterByCategory('')">All Jobs</span>
+                <span class="pill-item" onclick="filterByCategory('Software Engineering')">Software Engineering</span>
+                <span class="pill-item" onclick="filterByCategory('DevOps')">DevOps</span>
+                <span class="pill-item" onclick="filterByCategory('Data & AI')">Data &amp; AI</span>
+                <span class="pill-item" onclick="filterByCategory('Product & Design')">Product &amp; Design</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Area -->
+    <main class="container" style="padding-top: 3rem; padding-bottom: 3rem;">
+        
+        <!-- Filter Controls Bar -->
+        <div class="filter-bar">
+            <div class="filter-group">
+                <span style="font-weight: 700; font-size: 0.9rem; color: var(--text-main);">Filters:</span>
+                <select id="filter-job-type" class="filter-select" onchange="performJobSearch()">
+                    <option value="">Any Job Type</option>
+                    <option value="FULL_TIME">Full-time</option>
+                    <option value="PART_TIME">Part-time</option>
+                    <option value="CONTRACT">Contract</option>
+                    <option value="INTERNSHIP">Internship</option>
+                </select>
+                <select id="filter-workplace-type" class="filter-select" onchange="performJobSearch()">
+                    <option value="">Any Workplace</option>
+                    <option value="REMOTE">Remote</option>
+                    <option value="HYBRID">Hybrid</option>
+                    <option value="ON_SITE">On-site</option>
+                </select>
+            </div>
+
+            <div style="font-size: 0.875rem; color: var(--text-muted);" id="results-count">
+                Showing available jobs
+            </div>
+        </div>
+
+        <!-- Jobs Grid -->
+        <div class="jobs-grid" id="jobs-container">
+            <div class="empty-state" style="grid-column: 1 / -1;">
+                <div class="empty-state-icon">⏳</div>
+                <h3>Loading jobs...</h3>
+            </div>
+        </div>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" style="margin-top: 4rem; padding-top: 3rem; border-top: 1px solid var(--border);">
+            <div class="section-header" style="text-align: center; display: block; margin-bottom: 2.5rem;">
+                <h2 class="section-title">How JobPortal Pro Works</h2>
+                <p class="section-subtitle">A seamless bridge between world-class talent and innovative companies</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon primary">1</div>
+                    <div class="stat-content">
+                        <h4 style="font-size: 1.1rem; margin-bottom: 0.35rem;">Create Your Account</h4>
+                        <p>Sign up as a Job Seeker to discover roles, or as a Recruiter to hire top candidates.</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon success">2</div>
+                    <div class="stat-content">
+                        <h4 style="font-size: 1.1rem; margin-bottom: 0.35rem;">Post or Apply</h4>
+                        <p>Recruiters publish jobs in seconds; Job Seekers submit resumes and tailored cover letters.</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">3</div>
+                    <div class="stat-content">
+                        <h4 style="font-size: 1.1rem; margin-bottom: 0.35rem;">Real-Time ATS</h4>
+                        <p>Recruiters manage candidate stages from Applied to Offered; seekers track live updates.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Job Details Modal -->
+    <div id="job-details-modal" class="modal-overlay">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <div>
+                    <h3 class="modal-title" id="modal-job-title">Job Title</h3>
+                    <p style="color: var(--primary); font-weight: 700; font-size: 0.9rem;" id="modal-job-company">Company</p>
+                </div>
+                <button class="modal-close-btn" onclick="closeModal('job-details-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="job-tags" id="modal-job-tags" style="margin-bottom: 1.5rem;"></div>
+
+                <div class="form-row" style="margin-bottom: 1.5rem; background: #f8fafc; padding: 1rem; border-radius: var(--radius-md);">
+                    <div>
+                        <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700;">SALARY</span>
+                        <div id="modal-job-salary" style="font-weight: 700; color: var(--text-main); font-size: 1rem;">-</div>
+                    </div>
+                    <div>
+                        <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700;">LOCATION</span>
+                        <div id="modal-job-location" style="font-weight: 600; color: var(--text-main);">-</div>
+                    </div>
+                    <div>
+                        <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700;">EXPERIENCE</span>
+                        <div id="modal-job-experience" style="font-weight: 600; color: var(--text-main);">-</div>
+                    </div>
+                </div>
+
+                <h4 style="margin-bottom: 0.5rem; font-size: 1.05rem;">Description</h4>
+                <p id="modal-job-description" style="color: var(--secondary); white-space: pre-line; margin-bottom: 1.5rem;"></p>
+
+                <h4 style="margin-bottom: 0.5rem; font-size: 1.05rem;">Requirements</h4>
+                <p id="modal-job-requirements" style="color: var(--secondary); white-space: pre-line; margin-bottom: 1.5rem;"></p>
+
+                <h4 style="margin-bottom: 0.5rem; font-size: 1.05rem;">Benefits &amp; Perks</h4>
+                <p id="modal-job-benefits" style="color: var(--secondary); white-space: pre-line;"></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('job-details-modal')">Close</button>
+                <button class="btn btn-primary" id="modal-apply-btn">Apply Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Job Application Modal -->
+    <div id="job-apply-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h3 class="modal-title">Submit Application</h3>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;" id="apply-job-headline">For Position</p>
+                </div>
+                <button class="modal-close-btn" onclick="closeModal('job-apply-modal')">&times;</button>
+            </div>
+            <form id="apply-form" onsubmit="submitJobApplication(event)">
+                <input type="hidden" id="apply-job-id">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label">Cover Letter / Pitch (Optional)</label>
+                        <textarea id="apply-cover-letter" class="form-control" rows="4" placeholder="Briefly describe why you are the best fit for this role..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Upload Resume (PDF, DOC, DOCX up to 10MB) *</label>
+                        <div class="file-dropzone" id="resume-dropzone" onclick="document.getElementById('apply-resume-file').click()">
+                            <div class="dropzone-icon">📄</div>
+                            <div class="dropzone-text" id="resume-file-name">Click or drag &amp; drop your resume here</div>
+                            <div class="dropzone-hint">Accepted file types: .pdf, .doc, .docx (Max 10MB)</div>
+                            <input type="file" id="apply-resume-file" style="display: none;" accept=".pdf,.doc,.docx" onchange="handleResumeFileSelected(this)">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('job-apply-modal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="submit-application-btn">Submit Application</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div>
+                <strong>JobPortal Pro</strong> &copy; 2026. Built with Spring Boot 3, Spring Security, Hibernate &amp; MySQL.
+            </div>
+            <div>
+                <a href="/login.html" style="margin-right: 1.25rem;">Candidate Login</a>
+                <a href="/login.html?role=RECRUITER">Recruiter Portal</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/app.js"></script>
+    <script>
+        let allJobs = [];
+        let currentUser = null;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            currentUser = await initUserNav();
+            loadCategories();
+            performJobSearch();
+            setupDropzone();
+        });
+
+        async function loadCategories() {
+            try {
+                const res = await fetch('/api/jobs/categories');
+                if (res.ok) {
+                    const result = await res.json();
+                    if (result.success && result.data) {
+                        const select = document.getElementById('search-category');
+                        result.data.forEach(cat => {
+                            const opt = document.createElement('option');
+                            opt.value = cat;
+                            opt.textContent = cat;
+                            select.appendChild(opt);
+                        });
+                    }
+                }
+            } catch (e) {
+                console.error("Error loading categories", e);
+            }
+        }
+
+        async function performJobSearch() {
+            const keyword = document.getElementById('search-keyword').value.trim();
+            const category = document.getElementById('search-category').value;
+            const location = document.getElementById('search-location').value.trim();
+            const jobType = document.getElementById('filter-job-type').value;
+            const workplaceType = document.getElementById('filter-workplace-type').value;
+
+            const params = new URLSearchParams();
+            if (keyword) params.append('keyword', keyword);
+            if (category) params.append('category', category);
+            if (location) params.append('location', location);
+            if (jobType) params.append('jobType', jobType);
+            if (workplaceType) params.append('workplaceType', workplaceType);
+
+            try {
+                const res = await fetch(`/api/jobs?${params.toString()}`);
+                const data = await res.json();
+                if (data.success) {
+                    allJobs = data.data;
+                    renderJobs(allJobs);
+                }
+            } catch (e) {
+                showToast('Failed to fetch job postings', 'error');
+            }
+        }
+
+        function filterByCategory(cat) {
+            document.getElementById('search-category').value = cat;
+            
+            // Update active pill
+            document.querySelectorAll('#category-pills .pill-item').forEach(pill => {
+                pill.classList.toggle('active', pill.textContent.trim() === cat || (cat === '' && pill.textContent.trim() === 'All Jobs'));
+            });
+
+            performJobSearch();
+        }
+
+        function renderJobs(jobs) {
+            const container = document.getElementById('jobs-container');
+            const countLabel = document.getElementById('results-count');
+            countLabel.textContent = `Showing ${jobs.length} open position${jobs.length === 1 ? '' : 's'}`;
+
+            if (!jobs || jobs.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <div class="empty-state-icon">🔎</div>
+                        <h3>No matching jobs found</h3>
+                        <p>Try modifying your search keywords, location or category filter.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = jobs.map(job => `
+                <div class="job-card">
+                    <div>
+                        <div class="job-card-top">
+                            <div>
+                                <div class="job-company-badge">${escapeHtml(job.companyName)}</div>
+                                <h3 class="job-title" onclick="openJobDetails(${job.id})">${escapeHtml(job.title)}</h3>
+                            </div>
+                            <span class="badge badge-info">${formatWorkplace(job.workplaceType)}</span>
+                        </div>
+
+                        <div class="job-tags">
+                            <span class="tag tag-primary">📍 ${escapeHtml(job.location)}</span>
+                            <span class="tag tag-accent">💼 ${formatJobType(job.jobType)}</span>
+                            <span class="tag">⚡ ${escapeHtml(job.experienceLevel)}</span>
+                            <span class="tag tag-green">🏷️ ${escapeHtml(job.category)}</span>
+                        </div>
+
+                        <p class="job-description-preview">${escapeHtml(job.description)}</p>
+                    </div>
+
+                    <div class="job-card-footer">
+                        <div>
+                            <div class="job-salary">${formatSalaryRange(job.minSalary, job.maxSalary, job.currency)}</div>
+                            <div class="job-date">Posted ${formatDate(job.postedAt)}</div>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button class="btn btn-sm btn-secondary" onclick="openJobDetails(${job.id})">Details</button>
+                            <button class="btn btn-sm btn-primary" onclick="initiateApply(${job.id})">Apply</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openJobDetails(jobId) {
+            const job = allJobs.find(j => j.id === jobId);
+            if (!job) return;
+
+            document.getElementById('modal-job-title').textContent = job.title;
+            document.getElementById('modal-job-company').textContent = job.companyName;
+            document.getElementById('modal-job-salary').textContent = formatSalaryRange(job.minSalary, job.maxSalary, job.currency);
+            document.getElementById('modal-job-location').textContent = `${job.location} (${formatWorkplace(job.workplaceType)})`;
+            document.getElementById('modal-job-experience').textContent = job.experienceLevel;
+            document.getElementById('modal-job-description').textContent = job.description;
+            document.getElementById('modal-job-requirements').textContent = job.requirements;
+            document.getElementById('modal-job-benefits').textContent = job.benefits || 'Standard company health & 401(k) benefits apply.';
+
+            document.getElementById('modal-job-tags').innerHTML = `
+                <span class="tag tag-primary">💼 ${formatJobType(job.jobType)}</span>
+                <span class="tag tag-accent">🏷️ ${job.category}</span>
+                <span class="tag">🕒 Deadline: ${job.deadline ? formatDate(job.deadline) : 'Rolling'}</span>
+            `;
+
+            const applyBtn = document.getElementById('modal-apply-btn');
+            applyBtn.onclick = () => {
+                closeModal('job-details-modal');
+                initiateApply(job.id);
+            };
+
+            openModal('job-details-modal');
+        }
+
+        function initiateApply(jobId) {
+            const job = allJobs.find(j => j.id === jobId);
+            if (!job) return;
+
+            if (!currentUser) {
+                showToast('Please sign in or create a Job Seeker account to apply', 'info');
+                setTimeout(() => {
+                    window.location.href = `/login.html?redirect=${encodeURIComponent(window.location.href)}`;
+                }, 800);
+                return;
+            }
+
+            if (currentUser.role === 'RECRUITER') {
+                showToast('Recruiter accounts cannot apply for jobs. Please sign in as a Job Seeker.', 'error');
+                return;
+            }
+
+            document.getElementById('apply-job-id').value = job.id;
+            document.getElementById('apply-job-headline').textContent = `${job.title} at ${job.companyName}`;
+            document.getElementById('apply-cover-letter').value = '';
+            document.getElementById('apply-resume-file').value = '';
+            document.getElementById('resume-file-name').textContent = 'Click or drag & drop your resume here';
+            openModal('job-apply-modal');
+        }
+
+        function handleResumeFileSelected(input) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                document.getElementById('resume-file-name').innerHTML = `<strong>Selected:</strong> ${escapeHtml(file.name)} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+            }
+        }
+
+        function setupDropzone() {
+            const dropzone = document.getElementById('resume-dropzone');
+            if (!dropzone) return;
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropzone.addEventListener(eventName, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    dropzone.classList.add('dragover');
+                }, false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropzone.addEventListener(eventName, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    dropzone.classList.remove('dragover');
+                }, false);
+            });
+
+            dropzone.addEventListener('drop', (e) => {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                if (files && files.length > 0) {
+                    const fileInput = document.getElementById('apply-resume-file');
+                    fileInput.files = files;
+                    handleResumeFileSelected(fileInput);
+                }
+            });
+        }
+
+        async function submitJobApplication(event) {
+            event.preventDefault();
+            const submitBtn = document.getElementById('submit-application-btn');
+            const jobId = document.getElementById('apply-job-id').value;
+            const coverLetter = document.getElementById('apply-cover-letter').value;
+            const resumeFile = document.getElementById('apply-resume-file').files[0];
+
+            if (!resumeFile) {
+                showToast('Please select a resume file (.pdf, .doc, .docx)', 'error');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('jobId', jobId);
+            formData.append('coverLetter', coverLetter);
+            formData.append('resume', resumeFile);
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+
+            try {
+                const res = await fetch('/api/applications/apply', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await res.json();
+                if (res.ok && result.success) {
+                    showToast('🎉 Application submitted successfully!', 'success');
+                    closeModal('job-apply-modal');
+                    setTimeout(() => {
+                        window.location.href = '/seeker-dashboard.html';
+                    }, 1000);
+                } else {
+                    showToast(result.message || 'Failed to submit application', 'error');
+                }
+            } catch (e) {
+                showToast('Network error while submitting application', 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit Application';
+            }
+        }
+
+        function formatWorkplace(val) {
+            if (val === 'ON_SITE') return 'On-site';
+            if (val === 'REMOTE') return 'Remote';
+            if (val === 'HYBRID') return 'Hybrid';
+            return val;
+        }
+
+        function formatJobType(val) {
+            if (val === 'FULL_TIME') return 'Full-time';
+            if (val === 'PART_TIME') return 'Part-time';
+            if (val === 'CONTRACT') return 'Contract';
+            if (val === 'INTERNSHIP') return 'Internship';
+            return val;
+        }
+    </script>
+</body>
+</html>
